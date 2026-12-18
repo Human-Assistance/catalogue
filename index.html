@@ -2,32 +2,102 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101010"><meta name="description" content="Interior Galaxy — Architecture, Interior, Landscape and Exterior design.">
-<title>Interior Galaxy | Dream made into reality</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#171717"><meta name="description" content="Interior Galaxy — Architecture, Interior, Landscape and Exterior design.">
+<title>Interior Galaxy | Digital Business Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"><script src="config.js"></script>
 </head>
 <body>
-<header class="topbar"><a class="brand" href="#"><img src="ig-logo.webp" alt="Interior Galaxy logo"></a>
-<nav><a href="#services">Services</a><a href="#projects">Projects</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-<a class="nav-cta" href="https://wa.me/919401859936" target="_blank" rel="noopener">Let's Talk <span>↗</span></a><button class="menu" aria-label="Open menu">☰</button></header>
-<main>
-<section class="hero"><div class="hero-shade"></div><div class="hero-content"><p class="eyebrow"><i></i> ARCHITECTURE · INTERIOR · LANDSCAPE · EXTERIOR</p><h1>Spaces that inspire.<br><em>Living that feels</em> extraordinary.</h1><p class="hero-copy">Thoughtful design. Beautiful details. Spaces made around the way you live.</p><div class="hero-actions"><a class="button gold" href="#projects">Explore our work <span>↗</span></a><a class="text-link" href="#contact">Start a project <span>→</span></a></div></div><div class="hero-note">DREAM MADE INTO REALITY.</div></section>
-<section class="intro section" id="about"><div><p class="eyebrow dark">WELCOME TO INTERIOR GALAXY</p><h2>Designing spaces.<br><em>Creating stories.</em></h2></div><div class="intro-copy"><p>We bring architecture, interiors, landscapes and exteriors together to create spaces that feel considered, functional and distinctly yours.</p><a class="under-link" href="#contact">Tell us about your vision <span>↗</span></a></div></section>
-<section class="services section" id="services"><div class="section-head"><div><p class="eyebrow">WHAT WE DO</p><h2>Considered design,<br><em>from every angle.</em></h2></div><p>From the first idea to the finishing touch, we make every detail count.</p></div><div class="service-grid">
-<article class="service-card"><div class="service-num">01 /</div><div class="service-icon">⌂</div><h3>Interior Design</h3><p>Warm, functional and timeless spaces shaped around you.</p></article>
-<article class="service-card"><div class="service-num">02 /</div><div class="service-icon">▱</div><h3>Architecture</h3><p>Purposeful planning and architectural design with character.</p></article>
-<article class="service-card"><div class="service-num">03 /</div><div class="service-icon">✳</div><h3>Landscape</h3><p>Outdoor spaces that bring nature and everyday living together.</p></article>
-<article class="service-card"><div class="service-num">04 /</div><div class="service-icon">◇</div><h3>Exterior Design</h3><p>Distinctive facades, finishes and details that make a lasting impression.</p></article>
-</div></section>
-<section class="projects section" id="projects"><div class="section-head"><div><p class="eyebrow dark">SELECTED WORK</p><h2>Made to be <em>lived in.</em></h2></div><p>A glimpse into the spaces and ideas we bring to life.</p></div><div class="project-grid">
-<div class="project-image p1"><span>RESIDENTIAL</span><h3>Quiet luxury</h3></div><div class="project-image p2"><span>MODULAR KITCHEN</span><h3>Everyday elegance</h3></div><div class="project-image p3"><span>BEDROOM</span><h3>Rest, reimagined</h3></div>
-</div><p class="demo-note">Project imagery will appear here when the administrator uploads approved photographs.</p></section>
-<section class="gallery section" id="gallery"><div class="section-head"><div><p class="eyebrow">THE GALLERY</p><h2>Explore the <em>details.</em></h2></div><p>Browse our approved project photographs and design references. Select an image to zoom.</p></div><div id="galleryGrid" class="gallery-grid"><div class="empty-state">Gallery images will appear here.</div></div></section>
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="Interior Galaxy home"><img src="ig-logo.webp" alt="Interior Galaxy"></a>
+  <nav id="mainNav"><a href="#about">About</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
+  <div class="header-actions"><button class="login-trigger" id="openLogin">Admin Login <span>↗</span></button><button class="menu" id="menuToggle" aria-label="Open menu">☰</button></div>
+</header>
+<main id="home">
+<section class="hero">
+  <div class="hero-image"></div><div class="hero-overlay"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow"><span></span> ARCHITECTURE · INTERIOR · LANDSCAPE · EXTERIOR</p>
+      <h1>Interior Galaxy</h1>
+      <p class="hero-tagline">Dream made into reality.</p>
+      <p class="hero-description">Thoughtful design. Beautiful details. Spaces made around the way you live.</p>
+      <div class="hero-buttons"><a class="button primary" href="#gallery">Explore our work <b>↗</b></a><a class="button outline" href="https://wa.me/919401859936" target="_blank" rel="noopener">Chat with us</a></div>
+    </div>
+    <aside class="profile-card">
+      <div class="profile-logo"><img src="ig-logo.webp" alt="Interior Galaxy logo"></div>
+      <p class="profile-kicker">YOUR SPACE. YOUR STORY.</p>
+      <h2>Interior Galaxy</h2>
+      <p>Architecture & Interior Design Studio</p>
+      <div class="profile-divider"></div>
+      <div class="profile-actions">
+        <a href="tel:+918134954756"><span>☎</span> Call</a>
+        <a href="https://wa.me/919401859936" target="_blank" rel="noopener"><span>◉</span> WhatsApp</a>
+        <a href="mailto:interiorgalaxy48@gmail.com"><span>✉</span> Email</a>
+        <button id="saveContact"><span>＋</span> Save Contact</button>
+      </div>
+    </aside>
+  </div>
+  <div class="hero-bottom"><span>DESIGNING SPACES · CREATING STORIES</span><span>SCROLL TO EXPLORE ↓</span></div>
+</section>
+<section class="quick-links" aria-label="Quick contact links">
+  <a href="tel:+918134954756"><span>☎</span><small>Call Us</small><b>+91 81349 54756</b></a>
+  <a href="https://wa.me/919401859936" target="_blank" rel="noopener"><span>◉</span><small>WhatsApp</small><b>+91 94018 59936</b></a>
+  <a href="mailto:interiorgalaxy48@gmail.com"><span>✉</span><small>Email</small><b>Send an enquiry</b></a>
+  <a href="https://maps.app.goo.gl/c9eknxhnxPGx5sWq5" target="_blank" rel="noopener"><span>⌖</span><small>Location</small><b>Get directions</b></a>
+</section>
+<section class="section about-section" id="about">
+  <div class="section-label"><span>01</span> ABOUT US</div>
+  <div class="about-grid">
+    <div><p class="eyebrow dark">WELCOME TO INTERIOR GALAXY</p><h2>Designing spaces.<br><em>Creating stories.</em></h2></div>
+    <div class="about-copy"><p>We bring architecture, interiors, landscapes and exteriors together to create spaces that feel considered, functional and distinctly yours.</p><p>From the first idea to the finishing touch, we believe every space should reflect the people who live, work and grow in it.</p><a class="under-link" href="#contact">Tell us about your vision <span>↗</span></a></div>
+  </div>
+</section>
+<section class="section services-section" id="services">
+  <div class="section-label light"><span>02</span> WHAT WE DO</div>
+  <div class="section-heading"><div><p class="eyebrow">OUR EXPERTISE</p><h2>Thoughtful design,<br><em>from every angle.</em></h2></div><p>Complete design solutions, shaped around your lifestyle, your needs and your vision.</p></div>
+  <div class="service-grid">
+    <article class="service-card"><span class="service-number">01 /</span><div class="service-icon">⌂</div><h3>Interior Design</h3><p>Warm, functional and timeless spaces shaped around you.</p></article>
+    <article class="service-card"><span class="service-number">02 /</span><div class="service-icon">▱</div><h3>Architecture</h3><p>Purposeful planning and architectural design with character.</p></article>
+    <article class="service-card"><span class="service-number">03 /</span><div class="service-icon">✳</div><h3>Landscape</h3><p>Outdoor spaces that bring nature and everyday living together.</p></article>
+    <article class="service-card"><span class="service-number">04 /</span><div class="service-icon">◇</div><h3>Exterior Design</h3><p>Distinctive facades, finishes and details that make a lasting impression.</p></article>
+  </div>
+</section>
+<section class="section gallery-section" id="gallery">
+  <div class="section-label"><span>03</span> OUR WORK</div>
+  <div class="section-heading"><div><p class="eyebrow dark">SELECTED PROJECTS</p><h2>Spaces made to<br><em>be lived in.</em></h2></div><p>Explore our project photographs and design references. Select any image to view it in detail.</p></div>
+  <div id="galleryGrid" class="gallery-grid"><div class="empty-state">Our project gallery is loading…</div></div>
+</section>
 <section class="quote-band"><p>“Good design is not just how a space looks.<br>It is how it makes you feel.”</p><span>INTERIOR GALAXY</span></section>
-<section class="contact section" id="contact"><div><p class="eyebrow">LET'S CREATE SOMETHING</p><h2>Your dream space<br><em>starts here.</em></h2><p class="contact-copy">Tell us what you have in mind. We would love to hear about your project.</p><a class="button gold" href="https://wa.me/919401859936" target="_blank" rel="noopener">Chat on WhatsApp ↗</a></div><div class="contact-details"><div><small>CALL US</small><a href="tel:+918134954756">+91 81349 54756</a></div><div><small>WHATSAPP</small><a href="https://wa.me/919401859936">+91 94018 59936</a></div><div><small>EMAIL</small><a href="mailto:interiorgalaxy48@gmail.com">interiorgalaxy48@gmail.com</a></div><div><small>FIND US</small><a href="https://maps.app.goo.gl/c9eknxhnxPGx5sWq5" target="_blank" rel="noopener">Open Google Maps ↗</a></div></div></section>
+<section class="section contact-section" id="contact">
+  <div class="section-label light"><span>04</span> GET IN TOUCH</div>
+  <div class="contact-grid">
+    <div><p class="eyebrow">LET'S CREATE SOMETHING</p><h2>Your dream space<br><em>starts here.</em></h2><p class="contact-copy">Have a project in mind? Get in touch and let's bring your vision to life.</p><a class="button primary" href="https://wa.me/919401859936" target="_blank" rel="noopener">Start a WhatsApp chat <b>↗</b></a></div>
+    <div class="contact-list">
+      <a href="tel:+918134954756"><span>PHONE</span><b>+91 81349 54756</b><i>↗</i></a>
+      <a href="https://wa.me/919401859936" target="_blank" rel="noopener"><span>WHATSAPP</span><b>+91 94018 59936</b><i>↗</i></a>
+      <a href="mailto:interiorgalaxy48@gmail.com"><span>EMAIL</span><b>interiorgalaxy48@gmail.com</b><i>↗</i></a>
+      <a href="https://maps.app.goo.gl/c9eknxhnxPGx5sWq5" target="_blank" rel="noopener"><span>LOCATION</span><b>View on Google Maps</b><i>↗</i></a>
+    </div>
+  </div>
+</section>
 </main>
-<footer><img src="ig-logo.webp" alt="Interior Galaxy"><p>© <span id="year"></span> Interior Galaxy. All rights reserved.</p><a href="admin.html">Admin</a></footer>
-<div class="lightbox" id="lightbox" aria-hidden="true"><button class="close-lightbox" aria-label="Close">×</button><button class="zoom-out" aria-label="Zoom out">−</button><button class="zoom-in" aria-label="Zoom in">+</button><img id="lightboxImage" alt="Gallery preview"><p>Scroll or use + / − to zoom · Esc to close</p></div>
+<footer><a class="footer-brand" href="#home"><img src="ig-logo.webp" alt="Interior Galaxy"></a><p>© <span id="year"></span> Interior Galaxy. All rights reserved.</p><button id="footerLogin">Administrator access</button></footer>
+<div class="lightbox" id="lightbox" aria-hidden="true"><button class="close-lightbox" aria-label="Close">×</button><button class="zoom-out" aria-label="Zoom out">−</button><button class="zoom-in" aria-label="Zoom in">+</button><img id="lightboxImage" alt="Interior Galaxy project preview"><p>Scroll or use + / − to zoom · Esc to close</p></div>
+<div class="login-overlay" id="loginOverlay" aria-hidden="true">
+  <div class="login-dialog" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <button class="login-close" id="closeLogin" aria-label="Close login">×</button>
+    <div class="login-mark"><img src="ig-logo.webp" alt="Interior Galaxy"></div>
+    <p class="eyebrow dark">PRIVATE WORKSPACE</p><h2 id="loginTitle">Administrator <em>login.</em></h2>
+    <p class="login-intro">Sign in to manage your project gallery.</p>
+    <form id="homeLoginForm">
+      <label>Email address<input type="email" id="homeLoginEmail" autocomplete="username" placeholder="Enter administrator email" required></label>
+      <label>Password<input type="password" id="homeLoginPassword" autocomplete="current-password" placeholder="Enter password" required></label>
+      <button class="button primary login-submit" type="submit">Sign in <b>↗</b></button>
+      <p class="login-message" id="homeLoginMessage" role="status"></p>
+    </form>
+  </div>
+</div>
 <script src="app.js"></script>
 </body></html>
