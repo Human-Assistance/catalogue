@@ -113,5 +113,8 @@ app.delete("/api/admin/files/:id",auth,async(req,res)=>{
   }catch(error){console.error("Drive delete failed:",error.message);res.status(500).json({error:"Could not remove file."})}
 });
 
-const port=process.env.PORT||4000;
-app.listen(port,()=>console.log("Interior Galaxy API listening on "+port));
+const port = process.env.PORT || 4000;
+
+app.listen(port, "0.0.0.0", () => {
+  console.log("Interior Galaxy API listening on " + port);
+});
