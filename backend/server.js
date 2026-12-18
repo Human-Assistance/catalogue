@@ -10,6 +10,8 @@ const {Readable}=require("stream");
 
 const app=express();
 app.use(helmet({crossOriginResourcePolicy:{policy:"cross-origin"}}));
+// Render runs Express behind a trusted reverse proxy.
+app.set("trust proxy",1);
 app.use(cors({origin:(process.env.CORS_ORIGIN||"").split(",").map(s=>s.trim()).filter(Boolean),credentials:false}));
 app.use(express.json({limit:"1mb"}));
 app.use("/api",rateLimit({windowMs:15*60*1000,limit:120}));
