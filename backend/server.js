@@ -52,6 +52,33 @@ app.post("/api/admin/login",async(req,res)=>{
   res.json({token:jwt.sign({email},process.env.JWT_SECRET,{expiresIn:"8h"})});
 });
 
+
+const DATA_FILE_NAME="interior-galaxy-site-data.json";
+const DEFAULT_SITE_DATA={products:["FRB Ply"],social:{instagram:"",facebook:"",google:""},enquiries:[]};
+async function getDataFile(){
+  const result=await drive.files.list({q:"'"+process.env.GOOGLE_DRIVE_FOLDER_ID+"' in parents and name='"+DATA_FILE_NAME+"' and trashed=false",fields:"files(id,name)",pageSize:1});
+  return (result.data.files||[])[0]||null;
+}
+async function readSiteData(){
+  if(!drive)throw Error("Google Drive is not configured");
+  const file=await getDataFile();
+  if(!file)return JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
+  const result=await drive.files.get({fileId:file.id,alt:"media"},{responseType:"stream"});
+  const chunks=[];
+  for await(const chunk of result.data)chunks.push(Buffer.from(chunk));
+  try{return {...JSON.parse(Buffer.concat(chunks).toString("utf8")),products:Array.isArray(JSON.parse(Buffer.concat(chunks).toString("utf8")).products)?JSON.parse(Buffer.concat(chunks).toString("utf8")).products:["FRB Ply"]}}
+  catch(error){console.error("Site data file could not be parsed:",error.message);return JSON.parse(JSON.stringify(DEFAULT_SITE_DATA))}
+}
+async function writeSiteData(data){
+  if(!drive)throw Error("Google Drive is not configured");
+  const file=await getDataFile();
+  const media={mimeType:"application/json",body:Readable.from(Buffer.from(JSON.stringify(data,null,2)))};
+  if(file)await drive.files.update({fileId:file.id,media,fields:"id"});
+  else await drive.files.create({requestBody:{name:DATA_FILE_NAME,parents:[process.env.GOOGLE_DRIVE_FOLDER_ID],mimeType:"application/json"},media,fields:"id"});
+}
+function publicSiteData(data){return {products:data.products||["FRB Ply"],social:data.social||{}}}
+function cleanSocial(value){const v=String(value||"").trim();if(!v)return "";try{const u=new URL(v);return ["http:","https:"].includes(u.protocol)?v:""}catch{return ""}}
+
 async function listFiles(){
   if(!drive)throw Error("Google Drive is not configured");
   const result=await drive.files.list({
@@ -60,7 +87,7 @@ async function listFiles(){
     orderBy:"createdTime desc",
     pageSize:100
   });
-  return result.data.files||[];
+  return (result.data.files||[]).filter(file=>file.name!==DATA_FILE_NAME);
 }
 
 app.get("/api/files",async(req,res)=>{
@@ -111,6 +138,45 @@ app.delete("/api/admin/files/:id",auth,async(req,res)=>{
     await drive.files.delete({fileId:req.params.id});
     res.json({ok:true});
   }catch(error){console.error("Drive delete failed:",error.message);res.status(500).json({error:"Could not remove file."})}
+});
+
+
+app.get("/api/public/site-data",async(req,res)=>{
+  try{const data=await readSiteData();res.set("Cache-Control","public, max-age=30");res.json(publicSiteData(data))}
+  catch(error){console.error("Public site data read failed:",error.message);res.status(503).json({error:"Website information is temporarily unavailable."})}
+});
+app.get("/api/admin/site-data",auth,async(req,res)=>{
+  try{const data=await readSiteData();res.json(publicSiteData(data))}
+  catch(error){console.error("Admin site data read failed:",error.message);res.status(503).json({error:"Could not load website settings."})}
+});
+app.put("/api/admin/site-data",auth,async(req,res)=>{
+  try{
+    const incoming=req.body||{};
+    const products=Array.isArray(incoming.products)?incoming.products.map(x=>String(x||"").trim()).filter(Boolean).slice(0,100):["FRB Ply"];
+    const current=await readSiteData();
+    const social=incoming.social||{};
+    const data={products,social:{instagram:cleanSocial(social.instagram),facebook:cleanSocial(social.facebook),google:cleanSocial(social.google)},enquiries:Array.isArray(current.enquiries)?current.enquiries:[]};
+    await writeSiteData(data);res.json(publicSiteData(data));
+  }catch(error){console.error("Site settings save failed:",error.message);res.status(500).json({error:"Could not save website settings."})}
+});
+app.post("/api/public/enquiries",async(req,res)=>{
+  try{
+    const body=req.body||{};
+    const name=String(body.name||"").trim().slice(0,100),phone=String(body.phone||"").trim().slice(0,30),email=String(body.email||"").trim().slice(0,150),message=String(body.message||"").trim().slice(0,3000);
+    if(!name||!phone||!message)return res.status(400).json({error:"Please provide your name, phone number and message."});
+    const data=await readSiteData();if(!Array.isArray(data.enquiries))data.enquiries=[];
+    data.enquiries.unshift({id:require("crypto").randomUUID(),name,phone,email,message,createdAt:new Date().toISOString()});
+    data.enquiries=data.enquiries.slice(0,500);
+    await writeSiteData(data);res.status(201).json({ok:true});
+  }catch(error){console.error("Enquiry save failed:",error.message);res.status(503).json({error:"Your enquiry could not be saved right now. Please contact us on WhatsApp."})}
+});
+app.get("/api/admin/enquiries",auth,async(req,res)=>{
+  try{const data=await readSiteData();res.json(Array.isArray(data.enquiries)?data.enquiries:[])}
+  catch(error){console.error("Enquiry list failed:",error.message);res.status(503).json({error:"Could not load enquiries."})}
+});
+app.delete("/api/admin/enquiries/:id",auth,async(req,res)=>{
+  try{const data=await readSiteData();data.enquiries=(data.enquiries||[]).filter(item=>item.id!==req.params.id);await writeSiteData(data);res.json({ok:true})}
+  catch(error){console.error("Enquiry delete failed:",error.message);res.status(500).json({error:"Could not delete enquiry."})}
 });
 
 const port = process.env.PORT || 4000;
