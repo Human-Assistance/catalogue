@@ -66,8 +66,10 @@ async function readSiteData(){
   const result=await drive.files.get({fileId:file.id,alt:"media"},{responseType:"stream"});
   const chunks=[];
   for await(const chunk of result.data)chunks.push(Buffer.from(chunk));
-  try{return {...JSON.parse(Buffer.concat(chunks).toString("utf8")),products:Array.isArray(JSON.parse(Buffer.concat(chunks).toString("utf8")).products)?JSON.parse(Buffer.concat(chunks).toString("utf8")).products:["FRB Ply"]}}
-  catch(error){console.error("Site data file could not be parsed:",error.message);return JSON.parse(JSON.stringify(DEFAULT_SITE_DATA))}
+  try{
+    const parsed=JSON.parse(Buffer.concat(chunks).toString("utf8"));
+    return {products:Array.isArray(parsed.products)?parsed.products:["FRB Ply"],social:parsed.social||{},enquiries:Array.isArray(parsed.enquiries)?parsed.enquiries:[]};
+  }catch(error){console.error("Site data file could not be parsed:",error.message);return JSON.parse(JSON.stringify(DEFAULT_SITE_DATA))}
 }
 async function writeSiteData(data){
   if(!drive)throw Error("Google Drive is not configured");
