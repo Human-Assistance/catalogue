@@ -78,7 +78,12 @@ async function writeSiteData(data){
   if(file)await drive.files.update({fileId:file.id,media,fields:"id"});
   else await drive.files.create({requestBody:{name:DATA_FILE_NAME,parents:[process.env.GOOGLE_DRIVE_FOLDER_ID],mimeType:"application/json"},media,fields:"id"});
 }
-function publicSiteData(data){return {products:data.products||["FRB Ply"],social:data.social||{}}}
+function cleanProduct(value){
+  if(typeof value==="string")return {name:value,googleUrl:"",imageId:""};
+  const item=value&&typeof value==="object"?value:{};
+  return {name:String(item.name||"").trim().slice(0,100),googleUrl:cleanSocial(item.googleUrl),imageId:String(item.imageId||"").slice(0,200)};
+}
+function publicSiteData(data){return {products:(Array.isArray(data.products)?data.products:["FRB Ply"]).map(cleanProduct).filter(p=>p.name),social:data.social||{}}}
 function cleanSocial(value){const v=String(value||"").trim();if(!v)return "";try{const u=new URL(v);return ["http:","https:"].includes(u.protocol)?v:""}catch{return ""}}
 
 async function listFiles(){
@@ -134,6 +139,16 @@ app.post("/api/admin/upload",auth,upload.single("file"),async(req,res)=>{
   }catch(error){console.error("Drive upload failed:",error.message);res.status(500).json({error:"Upload failed. Check OAuth access and Drive folder permissions."})}
 });
 
+app.patch("/api/admin/files/:id",auth,async(req,res)=>{
+  try{
+    if(!drive)throw Error("Google Drive is not configured");
+    const name=String((req.body||{}).name||"").trim().slice(0,150);
+    if(!name)return res.status(400).json({error:"File name is required."});
+    const result=await drive.files.update({fileId:req.params.id,requestBody:{name},fields:"id,name,mimeType,createdTime"});
+    res.json(result.data);
+  }catch(error){console.error("Drive rename failed:",error.message);res.status(500).json({error:"Could not rename file."})}
+});
+
 app.delete("/api/admin/files/:id",auth,async(req,res)=>{
   try{
     if(!drive)throw Error("Google Drive is not configured");
@@ -154,7 +169,7 @@ app.get("/api/admin/site-data",auth,async(req,res)=>{
 app.put("/api/admin/site-data",auth,async(req,res)=>{
   try{
     const incoming=req.body||{};
-    const products=Array.isArray(incoming.products)?incoming.products.map(x=>String(x||"").trim()).filter(Boolean).slice(0,100):["FRB Ply"];
+    const products=Array.isArray(incoming.products)?incoming.products.map(cleanProduct).filter(x=>x.name).slice(0,100):["FRB Ply"].map(cleanProduct);
     const current=await readSiteData();
     const social=incoming.social||{};
     const data={products,social:{instagram:cleanSocial(social.instagram),facebook:cleanSocial(social.facebook),google:cleanSocial(social.google)},enquiries:Array.isArray(current.enquiries)?current.enquiries:[]};
