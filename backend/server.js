@@ -195,7 +195,7 @@ app.put("/api/admin/site-data",auth,async(req,res)=>{
     const social=incoming.social||{};
     const deletedCatalogues=Array.isArray(incoming.deletedCatalogues)?incoming.deletedCatalogues.map(cleanProduct).filter(x=>x.name).slice(0,500):(current.deletedCatalogues||[]);
     const data={products,deletedCatalogues,social:current.social||{instagram:"",facebook:"",google:""},enquiries:Array.isArray(current.enquiries)?current.enquiries:[]};
-    await writeSiteData(data);res.json(publicSiteData(data));
+    await writeSiteData(data);res.json({...publicSiteData(data),deletedCatalogues:data.deletedCatalogues});
   }catch(error){console.error("Site settings save failed:",error.message);res.status(500).json({error:"Could not save website settings."})}
 });
 app.post("/api/public/enquiries",async(req,res)=>{
