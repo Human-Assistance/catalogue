@@ -28,7 +28,7 @@ try{
 
 const upload=multer({
   storage:multer.memoryStorage(),
-  limits:{fileSize:25*1024*1024},
+  limits:{fileSize:10*1024*1024},
   fileFilter:(req,file,cb)=>cb(null,/^(image\/(jpeg|png|webp|gif)|application\/pdf)$/.test(file.mimetype))
 });
 
@@ -194,6 +194,13 @@ app.get("/api/admin/enquiries",auth,async(req,res)=>{
 app.delete("/api/admin/enquiries/:id",auth,async(req,res)=>{
   try{const data=await readSiteData();data.enquiries=(data.enquiries||[]).filter(item=>item.id!==req.params.id);await writeSiteData(data);res.json({ok:true})}
   catch(error){console.error("Enquiry delete failed:",error.message);res.status(500).json({error:"Could not delete enquiry."})}
+});
+
+// Return a clear response when Multer rejects files above the 10 MB limit.
+app.use((error,req,res,next)=>{
+  if(error&&error.code==="LIMIT_FILE_SIZE")return res.status(413).json({error:"File is too large. Maximum upload size is 10 MB."});
+  if(error instanceof multer.MulterError)return res.status(400).json({error:"Upload failed. Please check the selected file."});
+  next(error);
 });
 
 const port = process.env.PORT || 4000;
