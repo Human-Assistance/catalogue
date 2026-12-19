@@ -64,3 +64,7 @@ body[data-theme="light"] .simple-header .brand,body[data-theme="light"] .simple-
 body[data-theme="light"] .language-control,body[data-theme="light"] .language-select,body[data-theme="light"] .theme-toggle{color:#24231f}
 body[data-theme="light"] .hero-copy>p{color:#55534d}
 body[data-theme="dark"] .hero-copy>p{color:#d6d2c9}
+
+/* Keep the catalogue header aligned with the main Interior Galaxy navigation. */
+.desktop-nav{gap:clamp(10px,1.45vw,20px);flex-wrap:wrap}.desktop-nav a{white-space:nowrap}.language-select{min-width:94px}
+@media(max-width:1050px){.site-header{flex-wrap:wrap}.desktop-nav{order:3;width:100%;justify-content:center;flex-wrap:wrap;padding:8px 0}.header-tools{margin-left:auto}}
