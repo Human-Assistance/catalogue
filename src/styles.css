@@ -184,3 +184,14 @@ html[data-theme="light"] body,body[data-theme="light"]{--admin-bg:#f4f2ed;--admi
 .overview-note b{color:var(--admin-text)}
 .upload-limit-note{display:block;margin-top:6px}
 @media(max-width:650px){.overview-stats{grid-template-columns:1fr}.overview-actions>*{width:100%}}
+
+
+/* Product picture reference and Google Images tools */
+.picture-reference-tools{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0}
+.picture-reference-tools small{font-size:10px;line-height:1.5;color:var(--muted)}
+.picture-reference-tools .outline-button,.product-fields .outline-button{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:3px;padding:9px 11px;font-size:10px;font-weight:600}
+.product-editor .picture-reference-tools{grid-column:span 2}
+.product-fields .outline-button{justify-self:start}
+.product-admin-row .admin-product-preview img{width:100%;height:100%;object-fit:cover}
+@media(max-width:850px){.product-editor .picture-reference-tools{grid-column:1/-1}}
+@media(max-width:600px){.product-editor .picture-reference-tools{grid-column:auto}.product-fields .outline-button{font-size:9px}}
