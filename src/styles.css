@@ -39,3 +39,13 @@ html[data-theme="light"] .site-footer{background:#e9e5da;color:#55534d;border-to
 html[data-theme="light"] .site-footer .brand{color:var(--text)}
 html[data-theme="light"] .admin-user{color:var(--text)}
 html[data-theme="light"] .logout-button{color:var(--text);border-color:var(--line)}
+
+
+.design-specialty{
+  margin:10px 0 22px;
+  max-width:440px;
+  font-size:clamp(13px,1.15vw,16px);
+  line-height:1.6;
+  letter-spacing:.035em;
+  color:var(--muted);
+}
