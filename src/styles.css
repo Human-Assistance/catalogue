@@ -84,3 +84,58 @@ body[data-theme="dark"] .hero-copy>p{color:#d6d2c9}
 .catalogue-header-brand{display:flex;align-items:center;gap:16px;min-width:0}.catalogue-workspace-pill{display:inline-flex;align-items:center;gap:8px;padding:5px 10px 5px 6px;border:1px solid #315c43;border-radius:999px;background:#14291d;color:#b9e9c9;font-size:10px;white-space:nowrap}.catalogue-workspace-pill i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#246b43;color:#effff4;font-style:normal;font-weight:800}@media(max-width:650px){.catalogue-header-brand{gap:8px;flex-wrap:wrap}.catalogue-workspace-pill{font-size:9px}}
 
 .visit-website-link{display:inline-flex;margin:2px 0 16px;color:var(--gold,#a9844b);font-size:12px;font-weight:700;text-decoration:none}.visit-website-link:hover{text-decoration:underline;text-underline-offset:3px}
+
+
+/* Catalogue Admin: align sign-in and workspace with Interior Galaxy Admin */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+.admin-login-page{position:relative;display:grid;grid-template-columns:minmax(300px,1fr) minmax(360px,520px);place-items:stretch;padding:0;min-height:100vh;background:radial-gradient(ellipse at 78% 15%,#302719 0%,transparent 38%),#0b0b0c;color:#f6f3ee}
+.admin-login-page:before{content:"";grid-column:1;grid-row:1;background:linear-gradient(145deg,#171716 0%,#211d16 100%);border-right:1px solid #393126}
+.admin-login-page>.brand{position:absolute;z-index:2;top:35px;left:clamp(25px,6vw,90px);color:#f6f3ee;padding:0}
+.admin-login-page>.brand img{width:54px;height:54px}
+.admin-login-page>.brand span{font-size:13px;letter-spacing:1.5px}
+.admin-login-page>.brand b{color:#d1ad75}
+.admin-login-page>.brand:after{content:"MANAGEMENT STUDIO";display:block;position:absolute;left:64px;top:31px;color:#929092;font-size:9px;letter-spacing:1.6px;white-space:nowrap}
+.admin-login-page .login-card{grid-column:2;grid-row:1;align-self:center;justify-self:center;width:min(100% - 48px,410px);padding:38px;background:#151516;border:1px solid #302d29;border-radius:16px;box-shadow:0 25px 70px #0007}
+.admin-login-page .login-card:before{content:"INTERIOR GALAXY  /  CATALOGUE ADMIN";display:block;color:#d1ad75;font-size:9px;font-weight:700;letter-spacing:2px}
+.admin-login-page .login-card h1{font:600 34px 'Playfair Display',serif;letter-spacing:0;color:#f6f3ee;margin:13px 0 8px}
+.admin-login-page .login-card .eyebrow{display:block;margin:0;color:#d1ad75}
+.admin-login-page .login-card label{color:#bcb8b2;font-size:11px;gap:8px}
+.admin-login-page .login-card input{background:#101011;border:1px solid #393733;color:#f6f3ee;border-radius:8px;padding:13px 14px}
+.admin-login-page .login-card input:focus{outline:1px solid #d1ad75;border-color:#d1ad75}
+.admin-login-page .login-card .primary-button{width:100%;margin-top:7px;background:#d1ad75;color:#17120a;border-radius:8px;padding:13px;font-size:11px}
+.admin-login-page .login-card p{min-height:16px;color:#d1ad75;font-size:10px}
+.admin-login-page .visit-website-link{display:inline-block;margin:8px 0 17px;color:#d1ad75;font-size:10px}
+.admin-shell{min-height:100vh;background:radial-gradient(ellipse at 82% -12%,#292319 0,transparent 33%),#0b0b0c;color:#f6f3ee}
+.admin-header{height:78px;padding:10px clamp(18px,3vw,42px);background:#101011;border-bottom:1px solid #302d29;color:#f6f3ee;position:sticky;top:0;z-index:15}
+.admin-header .brand{padding:0;color:#f6f3ee}.admin-header .brand img{width:42px;height:42px}
+.admin-header .catalogue-workspace-pill{border:1px solid #51432f;background:#1a1814;color:#d1ad75;border-radius:30px;padding:7px 12px;font-size:9px;letter-spacing:1px}
+.admin-header .catalogue-workspace-pill i{background:#d1ad75;color:#17120a;border-radius:50%;width:20px;height:20px;display:inline-grid;place-items:center;font-style:normal;margin-right:7px}
+.admin-header .theme-button,.admin-header .catalogue-profile-pill{background:#171716;border:1px solid #393733;color:#f6f3ee;border-radius:8px}
+.admin-header .catalogue-profile-copy small,.admin-header .catalogue-profile-copy b{color:#f6f3ee}
+.admin-main{max-width:1600px;margin:0 auto;padding:28px clamp(18px,3vw,48px) 70px;display:grid;grid-template-columns:245px minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:28px;align-items:start}
+.admin-title{grid-column:2;grid-row:1;border-bottom:1px solid #302d29;padding:4px 0 20px}
+.admin-title .eyebrow{color:#d1ad75}
+.admin-title h1{font:600 32px 'Playfair Display',serif;letter-spacing:0;color:#f6f3ee;margin:8px 0 0}
+.admin-title h1 em{color:#d1ad75}
+.admin-title .back-link{color:#d1ad75}
+.catalogue-breadcrumb{grid-column:2;grid-row:2;display:flex;gap:10px;align-items:center;padding:17px 0;color:#929092;font-size:10px}
+.catalogue-breadcrumb button{border:0;background:transparent;color:#d1ad75;font-size:10px;padding:0}
+.catalogue-breadcrumb strong{font-weight:600;color:#f6f3ee}
+.admin-tabs{grid-column:1;grid-row:1 / span 4;position:sticky;top:100px;align-self:start;display:flex;flex-direction:column;gap:7px;overflow:visible;border:1px solid #302d29;border-radius:13px;background:#101011;padding:15px;margin:0;min-height:260px}
+.admin-tabs:before{content:"WORKSPACE";font-size:9px;font-weight:700;letter-spacing:1.8px;color:#d1ad75;padding:7px 10px 10px}
+.admin-tabs button{width:100%;text-align:left;border:0;border-radius:8px;border-bottom:0;padding:12px 13px;color:#bcb8b2;font-size:11px}
+.admin-tabs button:hover,.admin-tabs button.active{background:linear-gradient(100deg,#d1ad752b,#d1ad7508);color:#fff;box-shadow:inset 2px 0 #d1ad75}
+.admin-message{grid-column:2;grid-row:3;background:#1b1915;border:1px solid #51432f;color:#d1ad75}
+.admin-panel{grid-column:2;grid-row:4;background:#151516;border:1px solid #302d29;border-radius:14px;padding:clamp(18px,2.5vw,28px);box-shadow:0 18px 55px #0003}
+.admin-panel h2{font:600 23px 'Playfair Display',serif;color:#f6f3ee}
+.admin-panel>p{color:#a5a09a}
+.product-editor label,.product-fields label,.upload-editor label,.social-editor label{color:#a5a09a}
+.product-editor input,.product-editor select,.product-fields input,.product-fields select,.upload-editor input,.social-editor input,.media-card input{background:#101011;color:#f6f3ee;border-color:#393733;border-radius:7px}
+.product-admin-row,.media-card,.enquiry-card{background:#101011;border:1px solid #302d29;border-radius:9px}
+.admin-product-preview,.media-preview,.file-placeholder{background:#1c1c1e}
+.remove-button{color:#e18a78}
+.primary-button{background:#d1ad75;color:#17120a;border-radius:8px}
+.outline-button{border-color:#51432f;color:#d1ad75;border-radius:8px}
+.catalogue-account-popover,.catalogue-profile-popover,.catalogue-account-dialog{background:#151516;color:#f6f3ee;border-color:#393733}
+@media(max-width:800px){.admin-main{grid-template-columns:1fr;grid-template-rows:auto;gap:14px}.admin-title,.catalogue-breadcrumb,.admin-message,.admin-panel{grid-column:1;grid-row:auto}.admin-tabs{grid-column:1;grid-row:auto;position:static;min-height:0;flex-direction:row;overflow:auto}.admin-tabs:before{display:none}.admin-tabs button{width:auto;white-space:nowrap}.admin-header{position:relative}.admin-login-page{grid-template-columns:1fr;grid-template-rows:150px 1fr}.admin-login-page:before{grid-column:1;grid-row:1}.admin-login-page>.brand{top:25px;left:25px}.admin-login-page .login-card{grid-column:1;grid-row:2;margin:24px auto 45px}}
+@media(max-width:520px){.admin-header{height:auto;min-height:70px;padding:10px 12px}.admin-header .catalogue-workspace-pill{display:none}.admin-main{padding:18px 12px 45px}.admin-title h1{font-size:27px}.admin-panel{padding:16px}.product-editor,.upload-editor,.social-editor{grid-template-columns:1fr}.product-admin-row{grid-template-columns:70px 1fr}.product-fields{grid-template-columns:1fr}.product-admin-row>.remove-button{grid-column:2;text-align:left}.admin-login-page .login-card{width:calc(100% - 30px);padding:25px}}
