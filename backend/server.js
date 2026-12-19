@@ -54,7 +54,7 @@ app.post("/api/admin/login",async(req,res)=>{
 
 
 const DATA_FILE_NAME="interior-galaxy-site-data.json";
-const DEFAULT_SITE_DATA={products:["FRB Ply"],social:{instagram:"",facebook:"",google:""},enquiries:[]};
+const DEFAULT_SITE_DATA={products:["FRB Ply"],deletedCatalogues:[],social:{instagram:"",facebook:"",google:""},enquiries:[]};
 async function getDataFile(){
   const result=await drive.files.list({q:"'"+process.env.GOOGLE_DRIVE_FOLDER_ID+"' in parents and name='"+DATA_FILE_NAME+"' and trashed=false",fields:"files(id,name)",pageSize:1});
   return (result.data.files||[])[0]||null;
@@ -68,7 +68,7 @@ async function readSiteData(){
   for await(const chunk of result.data)chunks.push(Buffer.from(chunk));
   try{
     const parsed=JSON.parse(Buffer.concat(chunks).toString("utf8"));
-    return {products:Array.isArray(parsed.products)?parsed.products:["FRB Ply"],social:parsed.social||{},enquiries:Array.isArray(parsed.enquiries)?parsed.enquiries:[]};
+    return {products:Array.isArray(parsed.products)?parsed.products:["FRB Ply"],deletedCatalogues:Array.isArray(parsed.deletedCatalogues)?parsed.deletedCatalogues:[],social:parsed.social||{},enquiries:Array.isArray(parsed.enquiries)?parsed.enquiries:[]};
   }catch(error){console.error("Site data file could not be parsed:",error.message);return JSON.parse(JSON.stringify(DEFAULT_SITE_DATA))}
 }
 async function writeSiteData(data){
@@ -81,7 +81,7 @@ async function writeSiteData(data){
 function cleanProduct(value){
   if(typeof value==="string")return {name:value,googleUrl:"",imageId:""};
   const item=value&&typeof value==="object"?value:{};
-  return {name:String(item.name||"").trim().slice(0,100),googleUrl:cleanSocial(item.googleUrl),imageId:String(item.imageId||"").slice(0,200),imageUrl:cleanSocial(item.imageUrl)};
+  return {name:String(item.name||"").trim().slice(0,150),googleUrl:cleanSocial(item.googleUrl),imageId:String(item.imageId||"").slice(0,200),imageUrl:cleanSocial(item.imageUrl),bannerId:String(item.bannerId||"").slice(0,200),bannerUrl:cleanSocial(item.bannerUrl),pdfId:String(item.pdfId||"").slice(0,200),pdfUrl:cleanSocial(item.pdfUrl),deletedAt:String(item.deletedAt||"").slice(0,50)};
 }
 function publicSiteData(data){return {products:(Array.isArray(data.products)?data.products:["FRB Ply"]).map(cleanProduct).filter(p=>p.name),social:data.social||{}}}
 function cleanSocial(value){const v=String(value||"").trim();if(!v)return "";try{const u=new URL(v);return ["http:","https:"].includes(u.protocol)?v:""}catch{return ""}}
@@ -125,6 +125,15 @@ app.get("/api/admin/files",auth,async(req,res)=>{
   catch(error){console.error("Admin file list failed:",error.message);res.status(503).json({error:"Could not list files."})}
 });
 
+async function listDeletedFiles(){
+  if(!drive)throw Error("Google Drive is not configured");
+  const result=await drive.files.list({q:"'"+process.env.GOOGLE_DRIVE_FOLDER_ID+"' in parents and trashed=true",fields:"files(id,name,mimeType,createdTime)",orderBy:"createdTime desc",pageSize:100});
+  return result.data.files||[];
+}
+app.get("/api/admin/trash",auth,async(req,res)=>{try{res.json({files:await listDeletedFiles()})}catch(error){console.error("Deleted files list failed:",error.message);res.status(503).json({error:"Could not load deleted files."})}});
+app.post("/api/admin/trash/files/:id/restore",auth,async(req,res)=>{try{await drive.files.update({fileId:req.params.id,requestBody:{trashed:false},fields:"id,trashed"});res.json({ok:true})}catch(error){console.error("File restore failed:",error.message);res.status(500).json({error:"Could not restore file."})}});
+app.delete("/api/admin/trash/files/:id",auth,async(req,res)=>{try{await drive.files.delete({fileId:req.params.id});res.json({ok:true})}catch(error){console.error("Permanent file delete failed:",error.message);res.status(500).json({error:"Could not permanently delete file."})}});
+
 app.post("/api/admin/upload",auth,upload.single("file"),async(req,res)=>{
   try{
     if(!drive)throw Error("Google Drive is not configured");
@@ -152,18 +161,30 @@ app.patch("/api/admin/files/:id",auth,async(req,res)=>{
 app.delete("/api/admin/files/:id",auth,async(req,res)=>{
   try{
     if(!drive)throw Error("Google Drive is not configured");
-    await drive.files.delete({fileId:req.params.id});
+    await drive.files.update({fileId:req.params.id,requestBody:{trashed:true},fields:"id,trashed"});
     res.json({ok:true});
   }catch(error){console.error("Drive delete failed:",error.message);res.status(500).json({error:"Could not remove file."})}
 });
 
+
+app.get("/api/admin/google-images",auth,async(req,res)=>{
+  try{
+    const q=String(req.query.q||"").trim().slice(0,150);
+    if(!q)return res.status(400).json({error:"Enter a catalogue name to search."});
+    if(!process.env.GOOGLE_CSE_API_KEY||!process.env.GOOGLE_CSE_CX)return res.status(503).json({error:"Google image search is not configured. Add GOOGLE_CSE_API_KEY and GOOGLE_CSE_CX to the Render backend environment."});
+    const response=await fetch("https://www.googleapis.com/customsearch/v1?"+new URLSearchParams({key:process.env.GOOGLE_CSE_API_KEY,cx:process.env.GOOGLE_CSE_CX,q,searchType:"image",num:"8",safe:"active"}));
+    const data=await response.json();
+    if(!response.ok)throw Error(data.error?.message||"Google image search failed.");
+    res.json({items:(data.items||[]).map(item=>({title:item.title||q,link:item.link,thumbnail:item.image?.thumbnailLink||item.link})).filter(item=>item.link)});
+  }catch(error){console.error("Google image search failed:",error.message);res.status(503).json({error:"Google image search is unavailable. You can open Google Images and paste an image URL instead."})}
+});
 
 app.get("/api/public/site-data",async(req,res)=>{
   try{const data=await readSiteData();res.set("Cache-Control","public, max-age=30");res.json(publicSiteData(data))}
   catch(error){console.error("Public site data read failed:",error.message);res.status(503).json({error:"Website information is temporarily unavailable."})}
 });
 app.get("/api/admin/site-data",auth,async(req,res)=>{
-  try{const data=await readSiteData();res.json(publicSiteData(data))}
+  try{const data=await readSiteData();res.json({...publicSiteData(data),deletedCatalogues:(data.deletedCatalogues||[]).map(cleanProduct).filter(p=>p.name)})}
   catch(error){console.error("Admin site data read failed:",error.message);res.status(503).json({error:"Could not load website settings."})}
 });
 app.put("/api/admin/site-data",auth,async(req,res)=>{
@@ -172,7 +193,8 @@ app.put("/api/admin/site-data",auth,async(req,res)=>{
     const products=Array.isArray(incoming.products)?incoming.products.map(cleanProduct).filter(x=>x.name).slice(0,100):["FRB Ply"].map(cleanProduct);
     const current=await readSiteData();
     const social=incoming.social||{};
-    const data={products,social:{instagram:cleanSocial(social.instagram),facebook:cleanSocial(social.facebook),google:cleanSocial(social.google)},enquiries:Array.isArray(current.enquiries)?current.enquiries:[]};
+    const deletedCatalogues=Array.isArray(incoming.deletedCatalogues)?incoming.deletedCatalogues.map(cleanProduct).filter(x=>x.name).slice(0,500):(current.deletedCatalogues||[]);
+    const data={products,deletedCatalogues,social:current.social||{instagram:"",facebook:"",google:""},enquiries:Array.isArray(current.enquiries)?current.enquiries:[]};
     await writeSiteData(data);res.json(publicSiteData(data));
   }catch(error){console.error("Site settings save failed:",error.message);res.status(500).json({error:"Could not save website settings."})}
 });
