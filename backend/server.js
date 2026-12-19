@@ -81,7 +81,7 @@ async function writeSiteData(data){
 function cleanProduct(value){
   if(typeof value==="string")return {name:value,googleUrl:"",imageId:""};
   const item=value&&typeof value==="object"?value:{};
-  return {name:String(item.name||"").trim().slice(0,100),googleUrl:cleanSocial(item.googleUrl),imageId:String(item.imageId||"").slice(0,200)};
+  return {name:String(item.name||"").trim().slice(0,100),googleUrl:cleanSocial(item.googleUrl),imageId:String(item.imageId||"").slice(0,200),imageUrl:cleanSocial(item.imageUrl)};
 }
 function publicSiteData(data){return {products:(Array.isArray(data.products)?data.products:["FRB Ply"]).map(cleanProduct).filter(p=>p.name),social:data.social||{}}}
 function cleanSocial(value){const v=String(value||"").trim();if(!v)return "";try{const u=new URL(v);return ["http:","https:"].includes(u.protocol)?v:""}catch{return ""}}
