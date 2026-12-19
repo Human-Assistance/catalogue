@@ -49,3 +49,18 @@ html[data-theme="light"] .logout-button{color:var(--text);border-color:var(--lin
   letter-spacing:.035em;
   color:var(--muted);
 }
+
+
+/* Main-site navigation on the catalogue storefront */
+.desktop-nav{display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.1vw,17px);flex:1;min-width:0}
+.desktop-nav a{font-size:9px;font-weight:700;letter-spacing:.65px;text-transform:uppercase;color:var(--hero-text);white-space:nowrap;transition:color .2s}
+.desktop-nav a:hover{color:var(--gold)}
+@media(max-width:1050px){.desktop-nav{order:3;width:100%;flex-basis:100%;justify-content:flex-start;overflow-x:auto;padding:8px 0 4px;gap:18px}.desktop-nav a{flex:none}}
+@media(max-width:600px){.desktop-nav{gap:15px}.desktop-nav a{font-size:9px}}
+/* Contrast-safe controls and text in both catalogue themes */
+body[data-theme="light"] .desktop-nav a{color:#29271f}
+body[data-theme="dark"] .desktop-nav a{color:#f1eee6}
+body[data-theme="light"] .simple-header .brand,body[data-theme="light"] .simple-header .brand b{color:#24231f}
+body[data-theme="light"] .language-control,body[data-theme="light"] .language-select,body[data-theme="light"] .theme-toggle{color:#24231f}
+body[data-theme="light"] .hero-copy>p{color:#55534d}
+body[data-theme="dark"] .hero-copy>p{color:#d6d2c9}
